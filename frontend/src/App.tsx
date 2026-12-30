@@ -1,6 +1,13 @@
 
 import { useEffect, useState } from 'react'
+import '@fontsource/roboto/300.css';
+import '@fontsource/roboto/400.css';
+import '@fontsource/roboto/500.css';
+import '@fontsource/roboto/700.css';
+
 import './App.css'
+import { List, ListItem, ListItemText, Typography } from '@mui/material';
+import axios from 'axios';
 
 
 
@@ -9,22 +16,21 @@ function App() {
   const [activities, setActivities] = useState<Activity[]>([]);
 
   useEffect(() => {
-    fetch("https://localhost:5001/api/activities")
-      .then(response => response.json())
-      .then(data => setActivities(data))
+    axios.get<Activity[]>("https://localhost:5001/api/activities")
+      .then(response => setActivities(response.data))
   }, []);
 
-   
+  
   // console.log(activities);
   return (
-    <div>
-      <h3>Reactivities</h3>
-      <ul>
+    <>
+      <Typography variant="h3">Reactivities</Typography>
+      <List>
       
-        { activities.map(activity => <li key={activity.id}>{activity.name}</li>) }
+        { activities.map(activity => <ListItem key={activity.id}><ListItemText>{activity.name}</ListItemText></ListItem>) }
       
-      </ul>
-    </div>
+      </List>
+    </>
   )
 }
 
